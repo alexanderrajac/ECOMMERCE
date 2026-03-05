@@ -1,0 +1,187 @@
+.payment-page {
+    padding: 0 0 60px;
+}
+
+.payment-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* QR Code Section */
+.payment-qr-section {
+    text-align: center;
+    padding: 40px 32px;
+}
+
+.payment-qr-section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.qr-code-wrapper {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: inline-block;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.qr-code-img {
+    width: 250px;
+    height: 250px;
+    display: block;
+}
+
+.upi-details {
+    margin-bottom: 20px;
+}
+
+.upi-id-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.upi-id-value {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: rgba(196, 136, 60, 0.1);
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.payment-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: rgba(196, 136, 60, 0.08);
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.amount-value {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.payment-instructions {
+    text-align: left;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: rgba(90, 140, 60, 0.08);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent-success);
+}
+
+.payment-instructions p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.payment-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.back-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Order Summary */
+.payment-summary {
+    padding: 32px;
+}
+
+.payment-summary h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.payment-items {
+    margin-bottom: 20px;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(196, 136, 60, 0.08);
+    gap: 8px;
+}
+
+.payment-item-name {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.payment-item-qty {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+.payment-item-price {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 80px;
+    text-align: right;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-glass);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-code-img {
+        width: 200px;
+        height: 200px;
+    }
+}

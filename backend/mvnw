@@ -1,0 +1,28 @@
+#!/bin/sh
+# Maven Wrapper script — downloads and runs Maven without global install
+
+set -e
+
+MAVEN_WRAPPER_JAR=".mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES=".mvn/wrapper/maven-wrapper.properties"
+
+# Read distribution URL
+if [ -f "$MAVEN_WRAPPER_PROPERTIES" ]; then
+    distributionUrl=$(grep 'distributionUrl' "$MAVEN_WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+fi
+
+MAVEN_HOME="$HOME/.m2/wrapper/dists/apache-maven-3.9.6"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+    echo "Downloading Maven 3.9.6..."
+    mkdir -p "$MAVEN_HOME"
+    curl -sL "$distributionUrl" -o /tmp/maven.zip
+    unzip -qo /tmp/maven.zip -d "$MAVEN_HOME"
+    rm /tmp/maven.zip
+fi
+
+MAVEN_DIR=$(find "$MAVEN_HOME" -mindepth 1 -maxdepth 1 -type d -name "apache-maven-*" 2>/dev/null | head -1)
+if [ -z "$MAVEN_DIR" ]; then
+    MAVEN_DIR="$MAVEN_HOME"
+fi
+exec "$MAVEN_DIR/bin/mvn" "$@"

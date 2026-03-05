@@ -1,0 +1,100 @@
+.product-detail {
+    padding: 40px 0 60px;
+}
+
+.product-detail-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.product-detail-image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+}
+
+.product-detail-info h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.product-detail-category {
+    color: var(--accent-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.product-detail-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.product-detail-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.product-detail-stock {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.product-detail-stock.in-stock {
+    background: rgba(90, 140, 60, 0.1);
+    color: var(--accent-success);
+}
+
+.product-detail-stock.out-of-stock {
+    background: rgba(168, 50, 50, 0.1);
+    color: var(--accent-danger);
+}
+
+.product-detail-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.qty-input {
+    width: 70px;
+    padding: 12px;
+    text-align: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.success-msg {
+    margin-top: 16px;
+    color: var(--accent-success);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .product-detail-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
